@@ -1,7 +1,9 @@
 # EBAE Reference Prototype v0.2
 
 **Implements:** Epoch-Bound Attested Execution (EBAE) white paper, draft v0.4  
-**Paper:** https://doi.org/10.5281/zenodo.21385239  
+**Current design paper (v0.5):** [DOI 10.5281/zenodo.21625403](https://doi.org/10.5281/zenodo.21625403)  
+**Implemented predecessor (v0.4):** [DOI 10.5281/zenodo.21385239](https://doi.org/10.5281/zenodo.21385239)  
+**All paper versions:** [Concept DOI 10.5281/zenodo.21385238](https://doi.org/10.5281/zenodo.21385238)  
 **Project:** Valor Rising Project  
 **Author:** Michael Lane  
 **License:** Apache 2.0 (code); the white paper is separately licensed CC-BY 4.0  
@@ -11,7 +13,13 @@ This is a working implementation of the execution boundary described in the EBAE
 
 The original v0.1 prototype is preserved unmodified. This v0.2 copy repairs twelve defects found during a second adversarial review pass over the v0.1 code — a structured internal re-audit, not an external or independent security review — and adds a dedicated regression suite covering each repaired defect.
 
-## Verified result
+## Citing this work
+
+Lane, Michael (2026). *Epoch-Bound Attested Execution (EBAE): A Protocol for Bounding the Real-World Authority of Autonomous Agents* (v0.5). Zenodo. https://doi.org/10.5281/zenodo.21625403
+
+Use GitHub’s **Cite this repository** button or [CITATION.cff](CITATION.cff) for machine-readable citation metadata. For experiments with this prototype, also cite the exact code commit and the implemented v0.4 paper. The newer v0.5 design is not claimed to be fully implemented in this repository. Independent technical review and test reproduction are welcome.
+
+## Reported verification result
 
 - Original attack matrix: **17/17 passed**
 - Defect regressions: **12/12 passed**
@@ -19,9 +27,20 @@ The original v0.1 prototype is preserved unmodified. This v0.2 copy repairs twel
 - Complete-suite repeats: 4 consecutive successful runs
 - Python compilation: passed
 
-Run everything with: python3 run_all.py
+### Reproduce the tests
 
-Requirements: Python 3.10+ and cryptography (see requirements.txt).
+From a clone of this repository, using Python 3.10 or later:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python attacks.py
+```
+
+On Windows, activate the environment with `.venv\Scripts\activate` instead. The combined test suite is in `attacks.py`. Compare your output with [test-run.txt](test-run.txt); the historical transcript shows 29/29 checks passed and zero unauthorized effects in the simulated test world. Record the exact commit (`git rev-parse HEAD`), Python version, and dependency versions with a reproduction. No new test run is represented by this documentation update.
+
+[PROVENANCE.md](PROVENANCE.md) and [SHA256SUMS](SHA256SUMS) preserve the historical reconstruction record. That checksum manifest predates these documentation changes and is not a current-tree integrity claim.
 
 Note on the effect-accounting figures in the frozen transcript: receipts exceed transfers (7 vs. 3) by design. Every closed operation produces a signed receipt, including operations that closed ABORTED or UNKNOWN. Only COMPLETED operations move funds, and every realized transfer maps to exactly one durable COMPLETED receipt.
 
@@ -46,9 +65,8 @@ Note on the effect-accounting figures in the frozen transcript: receipts exceed 
 
 - ebae_core.py — protocol, manifest validation, certifier, protected state, executor, state machine, recovery, and receipts
 - bank.py — persistent authenticated Profile-B mock target
-- attacks.py — original 17-result attack/fault matrix
-- regressions.py — 12 tests for the defects repaired in v0.2
-- run_all.py — runs both suites and fails if either suite fails
+- attacks.py — combined 29-check attack and regression suite; exits nonzero if a test fails or unauthorized effects are recorded
+- CITATION.cff — machine-readable citation metadata
 - AUDIT git.md — defect-to-remediation traceability table
 - test-run.txt — frozen successful run transcript
 - requirements.txt — Python dependency declaration
@@ -91,5 +109,3 @@ This is meaningful implementation evidence. It is not a mathematical proof, a ge
 ## Correct claim language
 
 EBAE v0.2 is a working, hardened software reference implementation of the white paper's same-epoch reservation and execution protocol. In 29 finite tests it blocked the exercised attack and defect cases with no unauthorized effects in the primary adversarial test world. The audit behind v0.2 was an internal second-pass review; external review has not occurred. Production security remains unproven.
-
-Do
