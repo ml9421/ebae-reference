@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the EBAE research paper below. For software-specific results, also identify the exact repository commit tested."
+title: "EBAE Reference Prototype"
+type: software
+authors:
+  - family-names: "Lane"
+    given-names: "Michael"
+    orcid: "https://orcid.org/0009-0005-3576-0709"
+version: "0.2"
+repository-code: "https://github.com/ml9421/ebae-reference"
+license: "Apache-2.0"
+preferred-citation:
+  type: report
+  status: preprint
+  title: "Epoch-Bound Attested Execution (EBAE): A Protocol for Bounding the Real-World Authority of Autonomous Agents"
+  authors:
+    - family-names: "Lane"
+      given-names: "Michael"
+      orcid: "https://orcid.org/0009-0005-3576-0709"
+  year: 2026
+  month: 7
+  version: "0.5"
+  doi: "10.5281/zenodo.21625403"
+  url: "https://doi.org/10.5281/zenodo.21625403"
+  publisher:
+    name: "Zenodo"
+  license: "CC-BY-4.0"
